@@ -11,7 +11,7 @@ export IsingSystem,
 struct IsingSystem
     spins::Matrix{Int}
     L::Int
-    β::Float64
+    beta::Float64
     J::Float64
 end
 
@@ -25,9 +25,9 @@ function init_ising_state(L::Int)
 end
 
 # IsingSystem 全体を初期化するための関数
-function init_ising_system(L::Int; β::Real = 0.5, J::Real = 1.0)
+function init_ising_system(L::Int; beta::Real = 0.5, J::Real = 1.0)
     spins = init_ising_state(L)
-    return IsingSystem(spins, L, float(β), float(J))
+    return IsingSystem(spins, L, float(beta), float(J))
 end
 
 # 全磁化 M（spins ベースの helper）
@@ -99,9 +99,9 @@ function metropolis_update_site!(sys::IsingSystem)
     i = rand(1:L)
     j = rand(1:L)
 
-    ΔE = delta_energy_if_flip(sys, i, j)
+    dE = delta_energy_if_flip(sys, i, j)
 
-    if ΔE <= 0 || rand() < exp(-sys.β * ΔE)
+    if dE <= 0 || rand() < exp(-sys.beta * dE)
         sys.spins[i, j] *= -1
     end
 

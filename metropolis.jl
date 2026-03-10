@@ -27,14 +27,14 @@ if abspath(PROGRAM_FILE) == @__FILE__
     parsed_args = parse_args(s)
 
     L       = parsed_args["L"]
-    β       = parsed_args["beta"]
+    beta    = parsed_args["beta"]
     n_steps = parsed_args["nsteps"]
     J       = 1.0
 
     println("2次元イジングモデル（メトロポリス法）: MCIsing2D を使用")
-    println("L = $L, β = $β, J = $J, n_steps = $n_steps でシミュレーションを開始します。")
+    println("L = $L, beta = $beta, J = $J, n_steps = $n_steps でシミュレーションを開始します。")
 
-    sys = init_ising_system(L; β=β, J=J)
+    sys = init_ising_system(L; beta=beta, J=J)
 
     println("初期状態の物理量:")
     println("E = ", energy(sys))

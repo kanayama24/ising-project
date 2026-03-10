@@ -1,6 +1,7 @@
 #!/usr/bin/env julia
 
-# 固定 β で時間発展させて，M(t), E(t) を CSV に保存するサンプルスクリプト
+# 固定 beta で時間発展させて，m(t)^2, E(t) を CSV に保存するサンプルスクリプト
+# 出力 CSV は列 (step, m2, E) を持つ。
 
 using CSV
 using DataFrames
@@ -12,8 +13,8 @@ using .MCIsing2D
 print("格子サイズ L を入力してください（例: 32）: ")
 L = parse(Int, readline())
 
-print("逆温度 β を入力してください（例: 0.5）: ")
-β = parse(Float64, readline())
+print("逆温度 beta を入力してください（例: 0.5）: ")
+beta = parse(Float64, readline())
 
 print("結合定数 J を入力してください（例: 1.0）: ")
 J = parse(Float64, readline())
@@ -21,19 +22,21 @@ J = parse(Float64, readline())
 print("ステップ数 n_steps を入力してください（例: 10000）: ")
 n_steps = parse(Int, readline())
 
-println("trajectory.jl: L = $L, β = $β, J = $J で M(t), E(t) を記録します。")
+println("trajectory.jl: L = $L, beta = $beta, J = $J で m(t)^2, E(t) を記録します。")
 
-sys = init_ising_system(L; β=β, J=J)
+sys = init_ising_system(L; beta=beta, J=J)
+N = L * L
 
-rows = DataFrame(step=Int[], M=Float64[], E=Float64[])
+rows = DataFrame(step=Int[], m2=Float64[], E=Float64[])
 
 for step in 1:n_steps
     metropolis_step!(sys)
     M = total_magnetization(sys)
+    m = M / N
     E = energy(sys)
-    push!(rows, (step, M, E))
+    push!(rows, (step, m^2, E))
 end
 
-outpath = joinpath(@__DIR__, "trajectory_beta_$(β).csv")
+outpath = joinpath(@__DIR__, "trajectory_beta_$(beta).csv")
 println("結果を ", outpath, " に書き出します。")
 CSV.write(outpath, rows)
