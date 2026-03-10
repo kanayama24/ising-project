@@ -1,0 +1,33 @@
+# Julia compiled files
+*.ji
+*.ji.*
+
+# Julia package/build artifacts
+Manifest.toml
+Deps.toml
+docs/build/
+coverage/
+
+# IJulia / Jupyter
+*.ipynb_checkpoints
+.jupyter/
+.ipynb_history
+
+# VS Code
+.vscode/
+.history/
+**/.DS_Store
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor backups
+*~
+*.swp
+*.swo
+
+# Environment
+.env
+.env.*
