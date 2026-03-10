@@ -31,3 +31,7 @@ coverage/
 # Environment
 .env
 .env.*
+
+# 解析で生成されるファイルを無視
+analysis/*.csv
+analysis/*.png
